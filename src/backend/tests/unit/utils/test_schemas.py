@@ -131,6 +131,15 @@ class TestChatOutputResponse:
             # Should extract type from extension
             assert response.files[0]["type"] == "pdf"
 
+    @pytest.mark.parametrize("extension", ["PNG", "PnG", "png"])
+    def test_validate_files_normalizes_extension(self, extension):
+        from lfx.utils.schemas import ChatOutputResponse as LfxChatOutputResponse
+
+        path = f"/images/attachment.{extension}"
+        for response_type in (ChatOutputResponse, LfxChatOutputResponse):
+            response = response_type(message="Test", files=[{"path": path}], type="text")
+            assert response.files == [{"path": path, "name": f"attachment.{extension}", "type": "png"}]
+
     def test_validate_files_missing_path_raises_error(self):
         """Test that missing path raises validation error."""
         files = [{"name": "file.txt", "type": "txt"}]

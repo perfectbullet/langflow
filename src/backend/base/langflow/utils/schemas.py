@@ -58,7 +58,7 @@ class ChatOutputResponse(BaseModel):
                 type_ = file.get("type")
                 if not type_:
                     # get the file type from the path
-                    extension = path.split(".")[-1]
+                    extension = path.split(".")[-1].lower()
                     file_types = set(TEXT_FILE_TYPES + IMG_FILE_TYPES)
                     if extension and extension in file_types:
                         type_ = extension
