@@ -376,7 +376,7 @@
                   },
                   {
                     "name": "fastapi",
-                    "version": "0.166.0"
+                    "version": "0.139.2"
                   },
                   {
                     "name": "lfx",
@@ -1107,7 +1107,7 @@
                 "trace_as_metadata": true,
                 "track_in_telemetry": false,
                 "type": "str",
-                "value": "You are an image sentiment analyzer. Look at the image provided in the input and classify its overall sentiment as Positive, Negative, or Neutral, then briefly describe what the image actually shows. Judge ONLY from the image content - never invent details you cannot see. Respond with EXACTLY one line, nothing else:\nSentiment: <Positive|Negative|Neutral>, Description: <a brief description of the image>"
+                "value": "你是一名图片情感分析助手。请查看输入的图片，将其整体情感分类为 Positive（积极）、Negative（消极）或 Neutral（中性），然后用中文简要描述图片中实际呈现的内容。只能根据图片内容判断，不要编造看不到的细节。请严格按照以下格式输出一行，不要输出其他内容：\nSentiment: <Positive|Negative|Neutral>, Description: <图片的简短中文描述>"
               },
               "temperature": {
                 "_input_type": "SliderInput",
@@ -1163,10 +1163,9 @@
         "data": {
           "id": "note-isa",
           "node": {
-            "description": "# 🖼️ Image Sentiment Analysis\n\nUpload an image and a **Language Model** (vision) classifies its sentiment (**positive / negative / neutral**) and describes it in a single `Sentiment: ..., Description: ...` line.\n\n## Setup\n1. **Language Model** - pick a **vision-capable** model (e.g. a GPT-4o / multimodal model) and add your API key. The classification instruction lives in its **System Message** (edit there).\n2. **Chat Input** - attach the image (paperclip 📎) you want analyzed.\n\n## How it works\n1. **Chat Input -> Language Model** - the image is sent straight to the vision model as content (unlike an Agent, the Language Model passes images natively, so the model truly sees them).\n2. **Language Model -> Chat Output** - the model returns the sentiment + description in that single-line format.\n\n## Run\nOpen **Playground**, attach an image, and run. You can send the image on its own - no extra text needed.",
+            "description": "# 🖼️ 图片情感分析\n\n上传图片后，**语言模型**（视觉模型）会判断其情感（**积极 / 消极 / 中性**），并用一行 `Sentiment: ..., Description: ...` 描述结果。\n\n## 配置\n1. **Language Model**：选择支持视觉的模型（例如 GPT-4o 或其他多模态模型），并填写 API 密钥。分类指令位于其 **System Message** 中，可在那里修改。\n2. **Chat Input**：通过回形针 📎 附加要分析的图片。\n\n## 工作原理\n1. **Chat Input → Language Model**：图片作为内容直接发送给视觉模型。语言模型原生传递图片，因此模型能够看到图片。\n2. **Language Model → Chat Output**：模型以单行格式返回情感和图片描述。\n\n## 运行\n打开 **Playground**，附加图片并运行。只发送图片即可，无需额外输入文字。",
             "display_name": "",
             "documentation": "",
-            "i18n_key": "template_notes.image_sentiment_analysis.7126745f",
             "template": {
               "backgroundColor": "blue"
             }
@@ -1200,7 +1199,7 @@
       "zoom": 0.7333355825461089
     }
   },
-  "description": "Upload an image; a vision Language Model classifies its sentiment (positive/negative/neutral) and briefly describes it. The Language Model receives the image natively, so the model actually sees it.",
+  "description": "上传图片后，视觉语言模型会判断其情感（积极、消极或中性），并简要描述图片内容。语言模型原生接收图片，能够直接看到图片。",
   "endpoint_name": null,
   "id": "c295a921-5eb1-4fec-8ddd-b4166609acdc",
   "is_component": false,
