@@ -30,6 +30,41 @@
 harbor.zenking.cc/edu/langflow@sha256:f735526c51460340a7a2ca2c6b9943955cb32dd89c0fa3ab7ecc15a76fc7d0f0
 ```
 
+### 打包给后端自行构建
+
+在本地执行以下命令，从已提交的 `project/v1.14.1` 分支打包 Dockerfile、Compose、README 和两份修复源码。更新代码或文档后，先提交再打包，`git archive` 使用分支的已提交内容。
+
+```bash
+mkdir -p /home/zj/aigc/langflow/dist
+
+git -C /home/zj/aigc/langflow archive \
+  --format=tar.gz \
+  --prefix=langflow-pngfix/ \
+  --output=/home/zj/aigc/langflow/dist/langflow-pngfix-20261224.tar.gz \
+  project/v1.14.1 -- \
+  docker_example/Dockerfile \
+  docker_example/docker-compose.yml \
+  src/backend/base/langflow/utils/schemas.py \
+  src/lfx/src/lfx/utils/schemas.py
+
+sha256sum /home/zj/aigc/langflow/dist/langflow-pngfix-20261224.tar.gz
+```
+
+将压缩包和校验值交给后端。后端在构建机器解压，进入包根目录后运行：
+
+```bash
+tar -xzf langflow-pngfix-20261224.tar.gz
+cd langflow-pngfix
+
+docker build \
+  --build-arg SOURCE_REVISION=20261224-fix \
+  -f docker_example/Dockerfile \
+  -t harbor.zenking.cc/edu/langflow:1.14.1-pgvector-pngfix-20261224-rebuild \
+  .
+```
+
+`SOURCE_REVISION` 对应本次修复提交，后续修复要更新为对应提交。最后的 `.` 指向包含 `src/` 的包根目录。后端构建后按下节登录 Harbor，并推送此次 `-rebuild` 标签，记录其实际 digest。附带 Compose 使用 230 的地址、挂载和网络配置，后端 K8s 部署沿用自己的运行参数。
+
 ### 推送镜像到 Harbor
 
 在已经构建并验收镜像的 **230 服务器**上执行。使用对 `edu` 项目有推送权限的账号登录，密码在提示时输入。以下用当前版本为例，发布新版本时替换为新的标签。
