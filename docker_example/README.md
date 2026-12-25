@@ -81,6 +81,52 @@ docker login harbor.zenking.cc &&
 
 推送成功后，将输出中的 `sha256:...` digest 连同镜像标签交给后端。部署时可用 `harbor.zenking.cc/edu/langflow@sha256:...` 固定镜像。临时登录用完后可执行 `docker logout harbor.zenking.cc`。
 
+### 从本地同步、构建和重启 230
+
+以下命令都在本地 Bash 终端执行。当前 Compose 的构建上下文为 `..`，因此远端源码放在 `/data/aigc/langflow/src/`，Dockerfile 和 Compose 放在 `/data/aigc/langflow/docker_example/`。这次补丁镜像的 COPY 输入只有以下两份源码。新增 COPY 文件时，将它们一起加入同步列表。
+
+先核对本地分支及待部署改动，提交完成后更新 Compose 的 `SOURCE_REVISION` 为本次构建源码提交，并为发布镜像选择对应的新标签。
+
+```bash
+cd /home/zj/aigc/langflow
+git branch --show-current
+git status --short
+
+rsync -av --relative \
+  docker_example/docker-compose.yml \
+  docker_example/Dockerfile \
+  src/backend/base/langflow/utils/schemas.py \
+  src/lfx/src/lfx/utils/schemas.py \
+  zenking@192.168.100.230:/data/aigc/langflow/
+```
+
+同步后，在本地发起远程构建。使用 `&&` 确保构建成功后才更新容器。Langflow 重建期间会短时中断请求。
+
+```bash
+ssh zenking@192.168.100.230 '
+  cd /data/aigc/langflow/docker_example &&
+  docker compose config --quiet &&
+  docker compose build langflow &&
+  docker compose up -d --no-deps --no-build --force-recreate langflow &&
+  docker compose ps
+'
+```
+
+构建在 230 上执行，本地终端会显示进度。运行配置由 230 现有的 `.env` 提供。发布前保留上一版可用镜像，修复后的镜像通过测试再推送 Harbor。
+
+需要另开终端观察启动日志或检查状态时，在本地执行：
+
+```bash
+ssh zenking@192.168.100.230 \
+  'cd /data/aigc/langflow/docker_example && docker compose logs --tail=100 -f langflow'
+
+ssh zenking@192.168.100.230 \
+  'curl --retry 10 --retry-all-errors --retry-delay 2 --max-time 5 -fsS http://127.0.0.1:7860/health &&
+   curl --max-time 5 -fsS http://127.0.0.1:7860/api/v1/version'
+```
+
+健康检查通过后，继续在 Playground 验证受影响的路径和 PGVector 回归，并记录镜像及源码版本。
+
 ### 230 日常操作
 
 在 **230 服务器**执行。只更新 Langflow 服务时，PostgreSQL 保持运行。

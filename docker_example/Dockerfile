@@ -5,7 +5,7 @@ LABEL org.opencontainers.image.revision=${SOURCE_REVISION}
 
 RUN PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple uv pip install \
     --index-url https://pypi.tuna.tsinghua.edu.cn/simple --python /app/.venv/bin/python --no-cache \
-    "langflow[pgvector]==1.14.1" "lfx-bundles[pgvector]==1.2.13"
+    "langflow[pgvector]==1.14.1" "lfx-bundles[pgvector,git]==1.2.13"
 
 # Build from the repository root. Refuse to overlay modules from a different release.
 RUN printf '%s\n' \
