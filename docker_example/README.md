@@ -229,3 +229,12 @@ langflow=# \q
 ## 切换 Langflow 版本
 
 直接拉取镜像的 Compose 配置可通过修改 `services.langflow.image` 切换版本，例如 `langflowai/langflow:1.0-alpha`。使用 230 的派生镜像构建配置时，先确认 Dockerfile 的基础镜像、组件依赖及补丁与目标版本对应，再更新镜像标签、重新构建并验收。
+
+
+## 当前230服务器postgresql数据库配置
+```
+DATABASE_HOST=192.168.100.230
+DATABASE_PORT=5432
+DATABASE_USER=langflow
+DATABASE_PASSWORD=awesomezjdsg
+```
