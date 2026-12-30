@@ -318,3 +318,8 @@ requirements-gp-mend.txt
 # tar
 ./dist/
 langflow-pngfix-20261224.tar.gz
+
+1.txt
+docs/project/reports/langflow-report-images/*
+docs/project/deliverables/*.png
+docs/project/deliverables/*.jsonl

@@ -1,5 +1,13 @@
 # AGENTS.md
 
+## 本地 Python 开发环境
+
+在项目根目录统一用 uv 管理 Python 版本、依赖和 `.venv`。按需用 `uv sync` 同步依赖，增删依赖用 `uv add` 和 `uv remove`，运行脚本和测试用 `uv run`。已有环境只需运行命令时可用 `uv run --no-sync`。项目开发使用仓库环境，避免在 Conda base 中安装项目依赖。
+
+## 230 工作流 API
+
+在 230 操作工作流时，使用用户名 `langflow` 和账号当前密码，通过 `POST /api/v1/login` 提交表单字段 `username`、`password`。后续请求使用 `Authorization: Bearer <access_token>` 或同一会话的登录 Cookie。登录失败时报告错误，不回退到 API Key。密码通过交互输入或受控配置提供，密码、令牌和 Cookie 不写入日志或仓库。读取示例见 `scripts/langflow_flows.py`。
+
 This file provides guidance to AI coding agents when working with code in this repository.
 
 ## Project Overview
