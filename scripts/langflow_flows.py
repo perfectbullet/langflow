@@ -8,13 +8,14 @@ from urllib.parse import urlencode
 
 
 def main() -> None:
-    password = os.getenv("LANGFLOW_SUPERUSER_PASSWORD") or getpass("230 langflow 管理员密码：")
+    username = os.getenv("LANGFLOW_USER") or getpass("230 langflow 普通用户名称：")
+    password = os.getenv("LANGFLOW_USER_PASSWORD") or getpass("230 langflow 普通用户密码：")
     if not password:
         raise SystemExit("请输入账号密码。")
 
     connection = HTTPConnection("192.168.100.230", 7860, timeout=15)
     try:
-        form = urlencode({"username": "langflow", "password": password})
+        form = urlencode({"username": username, "password": password})
         connection.request("POST", "/api/v1/login", form, {"Content-Type": "application/x-www-form-urlencoded"})
         response = connection.getresponse()
         if response.status != 200:
