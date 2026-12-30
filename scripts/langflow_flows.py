@@ -1,13 +1,14 @@
 """List workflows on 230 using the current Langflow account password."""
 
 import json
+import os
 from getpass import getpass
 from http.client import HTTPConnection
 from urllib.parse import urlencode
 
 
 def main() -> None:
-    password = getpass("Langflow 当前密码：")
+    password = os.getenv("LANGFLOW_SUPERUSER_PASSWORD") or getpass("230 langflow 管理员密码：")
     if not password:
         raise SystemExit("请输入账号密码。")
 
