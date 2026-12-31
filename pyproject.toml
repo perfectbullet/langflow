@@ -55,6 +55,7 @@ dependencies = [
     "lfx-github>=0.1.2,<1.0.0",
     "lfx-whatsapp>=0.1.2,<1.0.0",
     # langflow-extensions:bundle-deps-end
+    "alibabacloud-oss-v2>=1.4.2",
 ]
 
 
